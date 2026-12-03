@@ -1,0 +1,19 @@
+# Base44 sandbox dev stack.
+# Static site: the repo is bind-mounted and served straight from the cloned source,
+# so every edit is live on the next request (no build step, no image rebuild).
+services:
+  web:
+    image: python:3.12-slim
+    working_dir: /app
+    command: ["python", "-m", "http.server", "3000", "--bind", "0.0.0.0"]
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app
+    restart: on-failure
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys;sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:3000/', timeout=3).status == 200 else 1)"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

@@ -17,12 +17,12 @@ function applyLang(l){
  try{localStorage.setItem('lang',LANG)}catch(e){}
  $$('[data-i]').forEach(function(e){e.textContent=t(e.getAttribute('data-i'))});
  $$('[data-i-html]').forEach(function(e){var s=t(e.getAttribute('data-i-html')); var w=s.split(' '); var n=Math.max(1,Math.ceil(w.length/2.2)); e.innerHTML=esc(w.slice(0,w.length-n).join(' '))+' <em>'+esc(w.slice(-n).join(' '))+'</em>'});
- buildServices(); buildFeatured(); buildFilters(); renderGrid(); buildSelect(); buildLyrics(); buildWf(); buildSamples(); buildCards(); buildSocial(); rebuildMsg();
+ buildServices(); buildFeatured(); buildFilters(); renderGrid(); buildSelect(); buildLyrics(); buildWf(); buildPlaybook(); buildSamples(); buildCards(); buildSocial(); rebuildMsg();
 }
 sel.addEventListener('change',function(){applyLang(sel.value)});
 
 /* ---------- routing ---------- */
-var pages=['home','about','video','music','editing','web','apps','ai','portfolio','agent','contact','privacy'];
+var pages=['home','about','video','music','editing','web','apps','ai','portfolio','agent','playbook','contact','privacy'];
 function route(){
  var h=(location.hash||'#home').slice(1); if(h==='services-grid')h='home'; if(pages.indexOf(h)<0)h='home';
  $$('.page').forEach(function(p){p.classList.toggle('on',p.id===h)});
@@ -120,6 +120,22 @@ function wfStop(){if(wfT){clearInterval(wfT);wfT=null}}
 $('#wfRun').addEventListener('click',function(){wfStop();wfI=-1;wfT=setInterval(function(){wfI++;if(wfI>=NODES.length){wfStop();return}wfShow(wfI)},1500);wfI=0;wfShow(0)});
 $('#wfReset').addEventListener('click',function(){wfStop();wfI=-1;wfShow(-1)});
 
+/* ---------- game build playbook ---------- */
+function buildPlaybook(){
+ var h=(window.PLAYBOOK||[]).map(function(st,i){
+  var o=loc(st)||{};
+  var num=('0'+(i+1)).slice(-2);
+  return '<li class="pb"><span class="pbnum">'+num+'</span><div class="pbbody">'
+   +'<h3>'+esc(o.t)+'</h3><p class="mu">'+esc(o.s)+'</p>'
+   +'<div class="chips" style="margin-top:10px">'+(o.r||[]).map(function(r){return '<span class="chip">'+esc(r)+'</span>'}).join('')+'</div>'
+   +'<h4>'+esc(t('pb_deliv'))+'</h4><ul class="ck">'+(o.d||[]).map(function(d){return '<li>'+esc(d)+'</li>'}).join('')+'</ul>'
+   +'<p class="pbgate"><b>'+esc(t('pb_gate'))+':</b> '+esc(o.g)+'</p>'
+   +'<p class="pbc"><b>'+esc(t('pb_prompt'))+':</b> '+esc(o.p)+'</p>'
+   +'</div></li>'
+ }).join('');
+ var box=$('#pbStages'); if(box)box.innerHTML=h;
+}
+
 /* ---------- contact ---------- */
 var SVK=['s_video','s_music','s_edit','s_web','s_app','s_ai'];
 function buildSelect(){var s=$('#svcSel'),v=s.value;s.innerHTML='<option value="">'+esc(t('f_choose'))+'</option>'+SVK.map(function(k){return '<option value="'+k+'">'+esc(t(k))+'</option>'}).join('');s.value=v}
@@ -133,6 +149,7 @@ $('#fab').href='https://wa.me/'+waNum+'?text='+encodeURIComponent('Hello Mahmoud
 var agTxt=encodeURIComponent('Hello, I want my own AI assistant');
 var ag='https://wa.me/'+waNum+'?text='+agTxt; $('#agWa').textContent='+'+waNum; $('#agWa').href=ag; $('#agWaBtn').href=ag;
 $('#agRef').href=(D.agentRef||'https://app.base44.com/create-superagent');
+$('#pbWa').href='https://wa.me/'+waNum+'?text='+encodeURIComponent('Hello Mahmoud, I want to discuss building a game.');
 $('#yr').textContent=new Date().getFullYear();
 var lastMsg=null;
 function msgText(f){return 'Name: '+f.name+'\nEmail: '+f.email+'\nService: '+f.service+'\nBudget: '+(f.budget||'-')+'\nDeadline: '+(f.deadline||'-')+'\n\n'+f.desc}
