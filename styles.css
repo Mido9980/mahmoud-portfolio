@@ -186,3 +186,16 @@ ol.pbsteps{list-style:none;display:grid;gap:14px;margin-top:14px}
 ul.pblog{list-style:none;display:grid;gap:5px;margin-top:12px;font-size:.78rem;color:var(--mu)}
 ul.pblog:empty{display:none}
 ul.pblog li{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
+
+/* playbook stage tracker */
+.pbtrack{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:16px;text-align:center}
+.pbtrack li{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.68rem;color:var(--mu);transition:color .3s}
+.pbdot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:rgba(255,255,255,.04);font-weight:700;font-size:.8rem;color:var(--mu);transition:all .3s}
+.pblbl{line-height:1.2}
+.pbtrack li.pb_running{color:var(--cy)}
+.pbtrack li.pb_running .pbdot{border-color:var(--cy);color:var(--cy);box-shadow:0 0 0 4px rgba(34,211,238,.14),0 0 16px rgba(34,211,238,.45)}
+.pbtrack li.pb_await{color:#fbbf24}
+.pbtrack li.pb_await .pbdot{border-color:#fbbf24;color:#fbbf24;box-shadow:0 0 0 4px rgba(251,191,36,.14)}
+.pbtrack li.pb_done{color:#22c55e}
+.pbtrack li.pb_done .pbdot{border-color:#22c55e;background:rgba(34,197,94,.16);color:#22c55e}
+@media(max-width:520px){.pbtrack{grid-template-columns:repeat(3,1fr);row-gap:12px}}

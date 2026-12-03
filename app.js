@@ -136,13 +136,23 @@ function buildPlaybook(){
    +'</div></li>'
  }).join('');
  var box=$('#pbStages'); if(box)box.innerHTML=h;
+ pbTrack();
  pbResetRun();
+}
+function pbTrack(){
+ var box=$('#pbTrack');if(!box)return;
+ box.setAttribute('aria-label',t('pb_how'));
+ box.innerHTML=pbStages().map(function(st,i){var o=loc(st)||{};return '<li id="pbt'+i+'"><span class="pbdot">'+(i+1)+'</span><span class="pblbl">'+esc(o.k||o.t)+'</span></li>'}).join('');
 }
 
 /* ---------- playbook agent execution (client-side simulation) ---------- */
 var pbIdx=-1,pbTimer=null,pbDone=0;
 function pbStages(){return window.PLAYBOOK||[]}
-function pbBadge(i,k){var e=$('#pbst'+i);if(!e)return;e.textContent=t(k);e.className='pbstat '+k}
+function pbBadge(i,k){
+ var e=$('#pbst'+i);if(e){e.textContent=t(k);e.className='pbstat '+k}
+ var s=$('#pbt'+i);if(s){s.className=k;
+  if(k==='pb_running'||k==='pb_await')s.setAttribute('aria-current','step');else s.removeAttribute('aria-current')}
+}
 function pbLog(i,s){var e=$('#pbl'+i);if(!e)return;var li=document.createElement('li');li.textContent=s;e.appendChild(li)}
 function pbStatus(k){var e=$('#pbStatus');if(e)e.textContent=k}
 function pbBar(){var b=$('#pbBar'),n=pbStages().length;if(b)b.style.width=(n?pbDone/n*100:0)+'%'}
