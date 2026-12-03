@@ -173,3 +173,16 @@ ol.pbsteps{list-style:none;display:grid;gap:14px;margin-top:14px}
 .pbc{font-size:.8rem;color:var(--mu);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(0,0,0,.4);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;margin-top:8px}
 .pbc b{color:var(--cy);font-family:inherit}
 @media(max-width:560px){.pb{grid-template-columns:1fr;gap:6px}.pbnum{font-size:1rem}}
+
+/* playbook run controls */
+.pbar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:16px}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--vi));transition:width .4s}
+#pbStatus{margin-top:10px}
+.pbhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pbstat{font-size:.66rem;letter-spacing:.05em;text-transform:uppercase;border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--mu);white-space:nowrap}
+.pbstat.pb_running{color:var(--cy);border-color:var(--cy);box-shadow:0 0 12px rgba(34,211,238,.35)}
+.pbstat.pb_await{color:#fbbf24;border-color:#fbbf24}
+.pbstat.pb_done{color:#22c55e;border-color:#22c55e}
+ul.pblog{list-style:none;display:grid;gap:5px;margin-top:12px;font-size:.78rem;color:var(--mu)}
+ul.pblog:empty{display:none}
+ul.pblog li{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:8px;padding:5px 9px}
